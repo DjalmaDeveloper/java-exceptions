@@ -39,9 +39,17 @@ public class Reservation {
         return out - in;
     }
 
-    public void updateDates(LocalDate checkIn, LocalDate checkOut){
+    public String updateDates(LocalDate checkIn, LocalDate checkOut){
+        LocalDate now = LocalDate.now();
+        if (!checkIn.isAfter(now) || !checkOut.isAfter(now)){
+            return "Reservation dates for update must be future dates";
+        }
+        else if (!checkOut.isAfter(checkIn)){
+            return "Check-out date must be after check-in date";
+        }
         this.checkIn = checkIn;
         this.checkOut = checkOut;
+        return null;
     }
 
     @Override
